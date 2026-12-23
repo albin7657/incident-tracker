@@ -5,7 +5,11 @@ export function notFound(req, res) {
 // Express recognises an error handler by its 4 arguments
 export function errorHandler(err, req, res, next) {
   const status = err.status || 500;
-  if (status >= 500) console.error(err);
-  const message = status >= 500 ? "Something went wrong" : err.message;
-  res.status(status).json({ error: { message } });
+  if (status >= 500) {
+    console.error(err);
+    return res.status(status).json({ error: { message: "Something went wrong" } });
+  }
+  const error = { message: err.message };
+  if (err.details !== undefined) error.details = err.details;
+  res.status(status).json({ error });
 }
