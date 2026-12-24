@@ -93,3 +93,46 @@ export async function getIncident(id) {
   if (!doc) throw httpError(404, "Incident not found");
   return toIncidentResponse(doc, { withTimeline: true });
 }
+// Which status an incident must have before it can move to the new one
+const REQUIRED_STATUS = {
+  investigating: "open",
+  resolved: "investigating",
+};
+
+export async function changeStatus(id, newStatus, userId) {
+  const requiredStatus = REQUIRED_STATUS[newStatus];
+  const now = new Date();
+
+  if (requiredStatus) {
+    const changes = { status: newStatus };
+    if (newStatus === "resolved") changes.resolvedAt = now;
+
+    const entry = {
+      type: "status_change",
+      message: `Status changed from ${requiredStatus} to ${newStatus}`,
+      user: userId,
+      at: now,
+    };
+
+    // Checks the current status and updates it in one step
+    const updated = await Incident.findOneAndUpdate(
+      { _id: id, status: requiredStatus },
+      { $set: changes, $push: { timeline: entry } }
+    );
+    if (updated) return getIncident(id);
+  }
+
+  // Nothing was updated, so find out why
+  const incident = await Incident.findById(id).select("status").lean();
+  if (!incident) throw httpError(404, "Incident not found");
+  throw httpError(400, `Cannot change status from ${incident.status} to ${newStatus}`);
+}
+
+export async function addNote(id, message, userId) {
+  // One atomic $push, so simultaneous notes can't overwrite each other
+  const updated = await Incident.findByIdAndUpdate(id, {
+    $push: { timeline: { type: "note", message, user: userId, at: new Date() } },
+  });
+  if (!updated) throw httpError(404, "Incident not found");
+  return getIncident(id);
+}
