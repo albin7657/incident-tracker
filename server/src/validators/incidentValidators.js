@@ -28,6 +28,20 @@ export const createIncidentSchema = z.object({
   severity: z.enum(SEVERITIES, oneOf("Severity", SEVERITIES)),
 });
 
+// Any of the design's statuses passes here; changeStatus decides which moves are allowed
+export const changeStatusSchema = z.object({
+  status: z.enum(STATUSES, oneOf("Status", STATUSES)),
+});
+
+// type and user are not accepted: a note is always type "note" by the logged-in user
+export const addNoteSchema = z.object({
+  message: z
+    .string(requiredString("Message"))
+    .trim()
+    .min(1, { error: "Message is required" })
+    .max(1000, { error: "Message must be at most 1000 characters" }),
+});
+
 // An empty query parameter (?status=) counts as not set
 const emptyAsUnset = (schema) => z.preprocess((v) => (v === "" ? undefined : v), schema.optional());
 
