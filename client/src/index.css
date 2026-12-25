@@ -558,9 +558,117 @@ a.button--secondary:hover {
   margin: var(--space-1) 0 0;
 }
 
+/* ---------- Dashboard ---------- */
+
+/* Headline numbers: plain values, not charts */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.stat {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+}
+
+.stat__label {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.stat__value {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat__note {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--space-4);
+}
+
+/* One row per value: name | bar | count. One hue; text never wears the bar colour. */
+.bar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.bar-list__row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.bar-list__row:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.bar-list__row:hover .bar-list__name {
+  text-decoration: underline;
+}
+
+.bar-list__track {
+  display: block;
+  height: 12px;
+  background: var(--color-info-bg);
+  border-radius: 0 4px 4px 0;
+  overflow: hidden;
+}
+
+/* Square at the baseline, 4px rounded data end */
+.bar-list__bar {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 0 4px 4px 0;
+}
+
+.bar-list__count {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.bar-list__share {
+  color: var(--color-text-muted);
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 40rem) {
+  /* The bar drops under the name and count */
+  .bar-list__row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .bar-list__track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
   .app-header__inner {
     padding: var(--space-3) var(--space-4);
   }
