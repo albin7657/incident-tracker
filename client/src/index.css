@@ -612,7 +612,9 @@ a.button--secondary:hover {
 
 .bar-list__row {
   display: grid;
-  grid-template-columns: 7.5rem 1fr auto;
+  /* Fixed name and count columns, so every track in a card is the same length and the bars
+     share one scale ("0 · 0%" is narrower than "2 · 40%"; auto would stretch its track) */
+  grid-template-columns: 7.5rem 1fr 7rem;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-2);
