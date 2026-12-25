@@ -186,29 +186,29 @@ npm --prefix client run build
 
 **Log in**
 
-![Log in page](docs/screenshots/scr2.png)
+![Log in page](docs/screenshots/login.png)
 
 **Field errors from the server**
 
-![Login form showing "Email is invalid" and "Password is required"](docs/screenshots/scr4.png)
+![Login form showing "Email is invalid" and "Password is required"](docs/screenshots/login-errors.png)
 
 **Dashboard**
 
-![Dashboard with totals, average time to resolve, and counts by status and severity](docs/screenshots/scr14.png)
+![Dashboard with totals, average time to resolve, and counts by status and severity](docs/screenshots/dashboard.png)
 
 **Incident list**
 
-![Incident list with filters, status and severity badges, and pagination](docs/screenshots/scr13.png)
+![Incident list with filters, status and severity badges, and pagination](docs/screenshots/incident-list.png)
 
 **Reporting an incident and adding a missing service**
 
-![Report an incident form with the Add a service section open](docs/screenshots/scr10.png)
-![Add a service section, severity and Create incident button](docs/screenshots/scr11.png)
+![Report an incident form with the Add a service section open](docs/screenshots/report-incident.png)
+![Add a service section, severity and Create incident button](docs/screenshots/add-service.png)
 
 **Incident detail**
 
-![Resolved incident with its fields and status](docs/screenshots/scr7.png)
-![Timeline oldest first, and the Add a note form](docs/screenshots/scr8.png)
+![Resolved incident with its fields and status](docs/screenshots/incident-detail.png)
+![Timeline oldest first, and the Add a note form](docs/screenshots/incident-timeline.png)
 
 ## AI development experience
 
