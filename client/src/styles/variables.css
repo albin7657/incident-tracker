@@ -12,6 +12,20 @@
   --color-danger-bg: #fdecea;
   --color-info-bg: #e8eefc;
 
+  /* Badges: each text colour meets WCAG AA (4.5:1) on its background */
+  --badge-blue-bg: #e8eefc;
+  --badge-blue-text: #1f3fa3;
+  --badge-amber-bg: #fef3c7;
+  --badge-amber-text: #7a4300;
+  --badge-green-bg: #e3f5e9;
+  --badge-green-text: #1b6b3a;
+  --badge-grey-bg: #eef0f3;
+  --badge-grey-text: #454b57;
+  --badge-orange-bg: #fdebd8;
+  --badge-orange-text: #8f3900;
+  --badge-red-bg: #fdecea;
+  --badge-red-text: #b42318;
+
   /* Type */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-size-base: 1rem;
