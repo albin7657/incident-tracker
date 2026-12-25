@@ -206,7 +206,9 @@ a:hover {
   font-weight: 600;
 }
 
-.field input {
+.field input,
+.field select,
+.field textarea {
   font: inherit;
   width: 100%;
   padding: var(--space-2) var(--space-3);
@@ -216,7 +218,14 @@ a:hover {
   color: var(--color-text);
 }
 
-.field input[aria-invalid="true"] {
+.field textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
   border-color: var(--color-danger);
 }
 
@@ -282,6 +291,271 @@ a:hover {
 
 .button--secondary:hover {
   background: var(--color-bg);
+}
+
+/* ---------- Page header ---------- */
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+/* A link that looks like a button */
+a.button {
+  text-decoration: none;
+}
+
+a.button:hover {
+  color: var(--color-on-primary);
+}
+
+a.button--secondary:hover {
+  color: var(--color-text);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* ---------- Badges ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 0.125rem var(--space-2);
+  border-radius: 999px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.badge--status-open,
+.badge--severity-medium {
+  background: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+}
+
+.badge--status-investigating {
+  background: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}
+
+.badge--status-resolved {
+  background: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.badge--severity-low {
+  background: var(--badge-grey-bg);
+  color: var(--badge-grey-text);
+}
+
+.badge--severity-high {
+  background: var(--badge-orange-bg);
+  color: var(--badge-orange-text);
+}
+
+.badge--severity-critical {
+  background: var(--badge-red-bg);
+  color: var(--badge-red-text);
+}
+
+/* ---------- Filters ---------- */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.filters .field {
+  min-width: 10rem;
+  flex: 1 1 10rem;
+}
+
+/* ---------- Table ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.table th {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table td.nowrap {
+  white-space: nowrap;
+}
+
+/* ---------- Pagination ---------- */
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.pagination p {
+  margin: 0;
+}
+
+.pagination__buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ---------- Empty and error states ---------- */
+
+.state {
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+}
+
+.state p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Inline add-service ---------- */
+
+.inline-panel {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.inline-panel legend {
+  font-weight: 600;
+  padding: 0 var(--space-1);
+}
+
+.inline-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.link-button {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  text-decoration: underline;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.link-button:hover {
+  color: var(--color-primary-hover);
+}
+
+/* ---------- Incident detail ---------- */
+
+.detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-4);
+  margin: 0 0 var(--space-5);
+}
+
+.detail-grid dt {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.detail-grid dd {
+  margin: 0;
+}
+
+.pre-wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Timeline ---------- */
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--color-border);
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 var(--space-4) var(--space-4);
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 0.45rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.timeline__meta {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.timeline__message {
+  margin: var(--space-1) 0 0;
 }
 
 /* ---------- Small screens ---------- */

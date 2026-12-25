@@ -10,3 +10,9 @@ export function toFormErrors(err) {
   }
   return { fields: {}, banner: "Something went wrong" };
 }
+
+// A message safe to show: the server's (via ApiError), never a raw JavaScript error
+// such as "Cannot read properties of null".
+export function errorMessage(err, fallback) {
+  return err instanceof ApiError && err.message ? err.message : fallback;
+}
